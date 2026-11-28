@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vercel/
+
+# Secrets: never commit env files (except the example)
+.env*
+!.env.example
+
+*.log
+.DS_Store
