@@ -93,7 +93,7 @@ main:focus { outline: none; }
 .notice-icon { width: 22px; height: 22px; flex: none; color: #8a5a00; margin-top: 2px; }
 
 /* ---------- Sections & cards ---------- */
-.section { padding: 40px 0; }
+.section { padding: 40px 0; scroll-margin-top: 64px; } /* keep headings clear of the sticky header after a jump */
 .card {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
   box-shadow: var(--shadow); padding: 16px;
@@ -292,6 +292,8 @@ tr[aria-current='true'] td { background: #fff1e6; font-weight: 600; }
 .footer-list dt { font-weight: 600; color: #fff; }
 .footer-list dd { margin: 0; }
 .footer-disclaimer { margin: 20px 0 0; color: #aab8c6; }
+.footer-disclaimer + .footer-disclaimer { margin-top: 6px; }
+.footer-citation { margin-top: 8px !important; color: #c3cfdb; font-size: 0.875rem; }
 
 /* ---------- Tablet ---------- */
 @media (min-width: 640px) {

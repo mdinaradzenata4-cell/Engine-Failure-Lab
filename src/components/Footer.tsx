@@ -15,6 +15,9 @@ export function Footer() {
               </a>{' '}
               ({SOURCE.subset}), {SOURCE.datasetRepository}
             </dd>
+            <dd className="footer-citation">
+              {t('footer.citation')}: {SOURCE.datasetCitation}
+            </dd>
           </div>
           <div>
             <dt>{t('footer.paper')}</dt>
@@ -28,6 +31,7 @@ export function Footer() {
           </div>
         </dl>
         <p className="footer-disclaimer">{t('footer.disclaimer')}</p>
+        <p className="footer-disclaimer">{t('footer.notAffiliated')}</p>
       </div>
     </footer>
   );

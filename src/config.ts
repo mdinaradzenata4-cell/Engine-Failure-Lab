@@ -1,11 +1,16 @@
-// Source details shown in the footer and About section. Proper names are not
-// translated. TODO(owner): confirm the exact dataset title and download date.
+// Source details shown in the footer. Proper names are not translated.
+// Title checked against the repository page (entry 6, data set citation).
+// TODO(owner): confirm the download date.
 
 export const SOURCE = {
   datasetTitle: 'Turbofan Engine Degradation Simulation Data Set',
   datasetRepository: 'NASA Prognostics Center of Excellence (PCoE) Data Set Repository',
   datasetUrl:
     'https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/',
+  downloadUrl: 'https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip',
+  // Official "Data Set Citation" from the repository page (entry 6):
+  datasetCitation:
+    'A. Saxena and K. Goebel (2008). "Turbofan Engine Degradation Simulation Data Set", NASA Prognostics Data Repository, NASA Ames Research Center, Moffett Field, CA.',
   subset: 'FD001',
   downloadDate: '2026-11-28', // ISO date, formatted per language on the page
   paperCitation:

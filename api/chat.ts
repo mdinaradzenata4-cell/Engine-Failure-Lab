@@ -29,6 +29,7 @@ const LANGUAGE_RULE: Record<Lang, string> = {
     'Reply only in Georgian (ქართული ენა), in natural and correct Georgian, even if the user writes in another language. Keep sensor symbols (e.g. Ps30), engine numbers and the abbreviations RUL, MAE and RMSE unchanged.',
     'Use the same Georgian terms as the web page: urgency "urgent" = "შემოწმება სასწრაფოდაა საჭირო", "soon" = "შემოწმება მალეა საჭირო", "routine" = "საკმარისია გეგმური შემოწმება"; remaining useful life = "დარჩენილი რესურსი"; baseline model = "საბაზისო მოდელი"; safety margin = "უსაფრთხოების მარაგი"; operating cycles = "სამუშაო ციკლები"; "by cycle N" = "არაუგვიანეს N-ე ციკლისა"; failure (of an engine) = "მწყობრიდან გამოსვლა" (never "წარუმატებლობა"); true (value) = "ნამდვილი" (never "ჭეშმარიტი"); thresholds = "ზღვრები" (use "მარაგი", never "ზღვარი", for the safety margin).',
     'Never leave the English words urgent, soon or routine in a Georgian answer.',
+    'Assumptions = "დაშვებები". After a number, Georgian uses the singular noun: write "76 ციკლი", "53 ციკლი", "22 სამუშაო ციკლი", never "76 ციკლები".',
   ].join(' '),
 };
 

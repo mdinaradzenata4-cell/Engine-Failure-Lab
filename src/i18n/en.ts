@@ -210,6 +210,9 @@ export const en = {
   'footer.paper': 'Paper',
   'footer.downloaded': 'Downloaded',
   'footer.disclaimer': 'Course project demo on simulated data. Not a certified maintenance tool.',
+  'footer.citation': 'Data set citation',
+  'footer.notAffiliated':
+    'This project uses publicly available NASA data. It is not affiliated with or endorsed by NASA.',
 };
 
 export type Dict = { [K in keyof typeof en]: string };
