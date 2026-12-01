@@ -111,25 +111,42 @@ function SignIn() {
     <>
       <Header showSignIn={false} />
       <main id="main" className="container signin">
-        <p className="eyebrow">{t('hero.eyebrow')}</p>
-        <h1>{t('signin.title')}</h1>
-        <p className="lead">{t('signin.body')}</p>
-        {notConfigured ? (
-          <p className="load-error" role="alert">
-            {t('signin.notConfigured')}
-          </p>
-        ) : (
-          <div className="signin-button" ref={buttonRef} aria-busy={busy} />
-        )}
-        {busy && <p className="muted" role="status">{t('signin.signingIn')}</p>}
-        {error && (
-          <p className="load-error" role="alert">
-            {t(error === 'not_configured' ? 'signin.notConfigured' : (`signin.error.${error}` as DictKey))}
-          </p>
-        )}
-        <p className="signin-legal">
-          {t('signin.legal')} <a href="/terms">{t('footer.terms')}</a> · <a href="/privacy">{t('footer.privacy')}</a>
-        </p>
+        <div className="signin-grid">
+          <div className="signin-card">
+            <p className="eyebrow">{t('hero.eyebrow')}</p>
+            <h1>{t('signin.title')}</h1>
+            <ul className="signin-points">
+              <li>{t('signin.point1')}</li>
+              <li>{t('signin.point2')}</li>
+              <li>{t('signin.point3')}</li>
+            </ul>
+            {notConfigured ? (
+              <p className="load-error" role="alert">
+                {t('signin.notConfigured')}
+              </p>
+            ) : (
+              <div className="signin-button" ref={buttonRef} aria-busy={busy} />
+            )}
+            {busy && <p className="muted" role="status">{t('signin.signingIn')}</p>}
+            {error && (
+              <p className="load-error" role="alert">
+                {t(error === 'not_configured' ? 'signin.notConfigured' : (`signin.error.${error}` as DictKey))}
+              </p>
+            )}
+            <p className="signin-legal">{t('signin.body')}</p>
+            <p className="signin-legal">
+              {t('signin.legal')} <a href="/terms">{t('footer.terms')}</a> · <a href="/privacy">{t('footer.privacy')}</a>
+            </p>
+          </div>
+          <figure className="signin-preview">
+            <img
+              src={document.documentElement.getAttribute('data-theme') === 'dark' ? '/preview-dark.png' : '/preview-light.png'}
+              alt={t('signin.previewAlt')}
+              width={1200}
+              height={760}
+            />
+          </figure>
+        </div>
       </main>
       <Footer />
     </>

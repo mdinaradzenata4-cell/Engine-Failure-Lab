@@ -3,77 +3,37 @@ import { engineResult, modelData } from '../data.ts';
 import { PLAN_ASSUMPTIONS } from '../../shared/planner.ts';
 import { UrgencyBadge } from './UrgencyBadge.tsx';
 
-/** The selected engine's numbers, separated by hairlines (no cards). */
-export function EngineStats({ engineId }: { engineId: number }) {
+/** Status column for the selected engine: estimate, urgency, inspection cycle, check against the truth. */
+export function EngineSummary({ engineId }: { engineId: number }) {
   const { t, num } = useLang();
   const r = engineResult(engineId);
   if (!r) return null; // the picker never passes an invalid id
-
   const { plan } = r;
-  const signed = (x: number) => (x > 0 ? '+' : '') + num(x, 1);
-  const errorText = r.error > 0 ? t('results.errorOver') : r.error < 0 ? t('results.errorUnder') : t('results.errorExact');
 
   return (
-    <div>
-      <div className="stats-head" aria-live="polite">
+    <>
+      <div className="summary-head" aria-live="polite">
         <h3>{t('results.title', { id: r.id })}</h3>
         <span className="muted">{t('results.observed', { n: r.lastCycle })}</span>
       </div>
-      <dl className="stat-strip stat-strip-5">
-        <div className="stat">
-          <dt>{t('results.estimated')}</dt>
-          <dd className="stat-value">{t('common.cycles', { n: num(r.estimatedRul, 1) })}</dd>
-          <dd className="stat-note">{t('results.estimatedNote', { cycle: r.lastCycle, window: modelData.model.window })}</dd>
-        </div>
-        <div className="stat">
-          <dt>{t('results.true')}</dt>
-          <dd className="stat-value">{t('common.cycles', { n: num(r.trueRul) })}</dd>
-          <dd className="stat-note">{t('results.trueNote')}</dd>
-        </div>
-        <div className="stat">
-          <dt>{t('results.error')}</dt>
-          <dd className="stat-value">{t('common.cycles', { n: signed(r.error) })}</dd>
-          <dd className="stat-note">{errorText}</dd>
-        </div>
-        <div className="stat">
-          <dt>{t('results.urgency')}</dt>
-          <dd className="stat-value">
-            <UrgencyBadge urgency={plan.urgency} large />
-          </dd>
-        </div>
-        <div className="stat">
-          <dt>{t('results.inspect')}</dt>
-          <dd className="stat-value">
+      <div className="summary-big">
+        <span className="summary-label">{t('results.estimated')}</span>
+        <span className="summary-value">
+          {num(r.estimatedRul, 1)}
+          <span className="summary-unit">{t('common.cyclesUnit')}</span>
+        </span>
+      </div>
+      <div className="summary-big">
+        <span className="summary-label">{t('results.inspect')}</span>
+        <div className="summary-row">
+          <UrgencyBadge urgency={plan.urgency} large />
+          <span className="summary-inspect">
             {plan.safeRulCycles === 0
               ? t('results.inspectNow', { cycle: plan.inspectByCycle })
               : t('results.inspectBy', { cycle: plan.inspectByCycle })}
-          </dd>
-          <dd className="stat-note">{t('results.inspectNote', { n: plan.safeRulCycles, last: r.lastCycle })}</dd>
+          </span>
         </div>
-      </dl>
-    </div>
-  );
-}
-
-/** How the urgency was decided, and the check against NASA's true failure cycle. */
-export function Decision({ engineId }: { engineId: number }) {
-  const { t, num } = useLang();
-  const r = engineResult(engineId);
-  if (!r) return null;
-  const { plan } = r;
-
-  return (
-    <div className="decision">
-      <h3>{t('decision.title')}</h3>
-      <p>
-        {t('results.urgencyNote', {
-          safe: plan.safeRulCycles,
-          est: num(r.estimatedRul, 1),
-          margin: num(plan.marginCycles, 1),
-          urgent: PLAN_ASSUMPTIONS.urgentMaxCycles,
-          soon: PLAN_ASSUMPTIONS.soonMaxCycles,
-        })}
-      </p>
+      </div>
       <div className={`truth-check ${r.inspectionBeforeFailure ? 'ok' : 'late'}`}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path
@@ -93,6 +53,43 @@ export function Decision({ engineId }: { engineId: number }) {
           <span className="truth-note">{t('results.checkNote')}</span>
         </div>
       </div>
-    </div>
+      <p className="summary-note">
+        {t('results.thresholdsNote', { urgent: PLAN_ASSUMPTIONS.urgentMaxCycles, soon: PLAN_ASSUMPTIONS.soonMaxCycles })}
+      </p>
+    </>
+  );
+}
+
+/** Supporting numbers for the selected engine, separated by hairlines. */
+export function EngineDetails({ engineId }: { engineId: number }) {
+  const { t, num } = useLang();
+  const r = engineResult(engineId);
+  if (!r) return null;
+  const signed = (x: number) => (x > 0 ? '+' : '') + num(x, 1);
+  const errorText = r.error > 0 ? t('results.errorOver') : r.error < 0 ? t('results.errorUnder') : t('results.errorExact');
+
+  return (
+    <dl className="stat-strip stat-strip-4">
+      <div className="stat">
+        <dt>{t('results.true')}</dt>
+        <dd className="stat-value">{t('common.cycles', { n: num(r.trueRul) })}</dd>
+        <dd className="stat-note">{t('results.trueNote')}</dd>
+      </div>
+      <div className="stat">
+        <dt>{t('results.error')}</dt>
+        <dd className="stat-value">{t('common.cycles', { n: signed(r.error) })}</dd>
+        <dd className="stat-note">{errorText}</dd>
+      </div>
+      <div className="stat">
+        <dt>{t('results.safe')}</dt>
+        <dd className="stat-value">{t('common.cycles', { n: r.plan.safeRulCycles })}</dd>
+        <dd className="stat-note">{t('results.safeNote', { margin: num(r.plan.marginCycles) })}</dd>
+      </div>
+      <div className="stat">
+        <dt>{t('results.lastCycle')}</dt>
+        <dd className="stat-value">{num(r.lastCycle)}</dd>
+        <dd className="stat-note">{t('results.estimatedNote', { cycle: r.lastCycle, window: modelData.model.window })}</dd>
+      </div>
+    </dl>
   );
 }

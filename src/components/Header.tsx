@@ -35,6 +35,14 @@ export function Header({ showSignIn = true }: { showSignIn?: boolean }) {
             <span className="brand-tagline">{t('header.tagline')}</span>
           </span>
         </a>
+        {showSignIn && (
+          <nav className="site-nav" aria-label={t('nav.label')}>
+            <a href="/#engine">{t('nav.demo')}</a>
+            <a href="/#chat">{t('nav.agent')}</a>
+            <a href="/#accuracy">{t('nav.accuracy')}</a>
+            <a href="/survey">{t('nav.survey')}</a>
+          </nav>
+        )}
         <div className="header-controls">
           {user ? (
             <button
