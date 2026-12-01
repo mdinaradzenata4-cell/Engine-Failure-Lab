@@ -2,6 +2,11 @@
 // Title checked against the repository page (entry 6, data set citation).
 // TODO(owner): confirm the download date.
 
+/** Public contact on the Privacy Policy and Terms (the owner's GitHub email, approved for publishing). */
+export const CONTACT_EMAIL = 'mdinaradzenata4@gmail.com';
+/** "Last updated" date of the Privacy Policy and Terms (ISO). */
+export const LEGAL_UPDATED = '2026-12-01';
+
 export const SOURCE = {
   datasetTitle: 'Turbofan Engine Degradation Simulation Data Set',
   datasetRepository: 'NASA Prognostics Center of Excellence (PCoE) Data Set Repository',

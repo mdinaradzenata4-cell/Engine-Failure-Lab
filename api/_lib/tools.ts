@@ -212,7 +212,7 @@ export const TOOLS: Tool[] = [
           cycles_between_inspection_and_failure: failureCycle - plan.inspectByCycle,
         },
         assumptions_note:
-          'The thresholds and the margin rule are simple assumptions of this demo, not aviation or maintenance standards. The trade-off between extra inspections and missed failures was not measured.',
+          'The thresholds and the margin rule are simple assumptions chosen for this demo; no aviation or maintenance standard defines them. The trade-off between extra inspections and missed failures was not measured.',
         note: DATA_NOTE,
       };
     },

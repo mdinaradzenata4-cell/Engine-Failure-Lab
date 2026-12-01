@@ -49,14 +49,18 @@ export function SensorTrend({ engineId }: { engineId: number }) {
       </div>
 
       {data.status === 'loading' && (
-        <div className="chart-placeholder" role="status">
-          <span className="spinner" aria-hidden="true" /> {t('trend.loading')}
+        <div className="chart-skeleton" role="status">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <span key={i} className="sk-row" />
+          ))}
+          <span className="sk-line" aria-hidden="true" />
+          <span className="sk-caption">{t('trend.loading')}</span>
         </div>
       )}
       {data.status === 'error' && (
-        <div className="chart-placeholder error" role="alert">
-          {t('trend.error')}{' '}
-          <button type="button" className="btn btn-secondary" onClick={data.retry}>
+        <div className="load-error" role="alert">
+          <span>{t('trend.error')}</span>
+          <button type="button" className="btn" onClick={data.retry}>
             {t('trend.retry')}
           </button>
         </div>

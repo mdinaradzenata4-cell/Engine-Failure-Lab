@@ -3,19 +3,61 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Engine Failure Lab: a simple baseline model estimates the remaining useful life of simulated jet engines (NASA C-MAPSS FD001) and an agent plans the inspection." />
-    <meta name="theme-color" content="#0f2a44" />
+    <title>Engine Failure Lab</title>
+    <meta name="description" content="Engine Failure Lab: a simple baseline model estimates the remaining life of simulated jet engines (NASA C-MAPSS FD001) and an AI agent plans the technical inspection." />
+    <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a101b" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Link preview (shared links in chats and social apps) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Engine Failure Lab" />
+    <meta property="og:title" content="Engine Failure Lab" />
+    <meta property="og:description" content="Estimate a simulated jet engine's remaining life and plan its technical inspection before it fails. NASA C-MAPSS data, baseline model, AI agent." />
+    <meta property="og:url" content="https://engine-failure-lab.vercel.app/" />
+    <meta property="og:image" content="https://engine-failure-lab.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Engine Failure Lab home page: Plan an inspection before the engine fails" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ka_GE" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Apply the saved theme (or the device setting) before the first paint -->
+    <script>
+      (function () {
+        var theme;
+        try { theme = localStorage.getItem('efl.theme'); } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+        try { if (localStorage.getItem('efl.lang') === 'ka') document.documentElement.lang = 'ka'; } catch (e) {}
+      })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700&family=Noto+Sans:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700&family=Noto+Sans:wght@400;600;700&family=Noto+Serif+Georgian:wght@500;600&family=Noto+Serif:wght@500;600&display=swap"
     />
-    <title>Engine Failure Lab</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Shown until the app starts; stays visible only if the app cannot load. -->
+      <div class="boot">
+        <p><strong>Engine Failure Lab</strong></p>
+        <p>Loading… If this message stays, check your internet connection and reload the page.</p>
+        <p lang="ka">იტვირთება… თუ ეს შეტყობინება არ ქრება, შეამოწმეთ ინტერნეტ-კავშირი და გადატვირთეთ გვერდი.</p>
+      </div>
+    </div>
+    <noscript>
+      <div class="boot">
+        <p>This site needs JavaScript. Please turn it on and reload the page.</p>
+        <p lang="ka">ამ საიტს JavaScript სჭირდება. გთხოვთ, ჩართოთ და გადატვირთოთ გვერდი.</p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

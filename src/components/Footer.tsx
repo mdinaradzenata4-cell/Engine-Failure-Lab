@@ -13,7 +13,7 @@ export function Footer() {
               <a href={SOURCE.datasetUrl} target="_blank" rel="noreferrer">
                 {SOURCE.datasetTitle}
               </a>{' '}
-              ({SOURCE.subset}), {SOURCE.datasetRepository}
+              ({SOURCE.subset}), {t('footer.repository')}
             </dd>
             <dd className="footer-citation">
               {t('footer.citation')}: {SOURCE.datasetCitation}
@@ -30,6 +30,11 @@ export function Footer() {
             </dd>
           </div>
         </dl>
+        <nav className="footer-links" aria-label={t('footer.linksLabel')}>
+          <a href="/survey">{t('footer.survey')}</a>
+          <a href="/privacy">{t('footer.privacy')}</a>
+          <a href="/terms">{t('footer.terms')}</a>
+        </nav>
         <p className="footer-disclaimer">{t('footer.disclaimer')}</p>
         <p className="footer-disclaimer">{t('footer.notAffiliated')}</p>
       </div>

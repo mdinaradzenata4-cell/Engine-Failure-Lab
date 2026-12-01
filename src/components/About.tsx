@@ -17,8 +17,8 @@ export function About() {
     <section className="section" id="about" aria-labelledby="about-title">
       <div className="container">
         <h2 id="about-title">{t('about.title')}</h2>
-        <div className="about-grid">
-          <article className="card">
+        <div className="prose-grid">
+          <article className="prose-block">
             <h3>{t('about.data.title')}</h3>
             <p>
               {t('about.data.body', {
@@ -28,19 +28,19 @@ export function About() {
               })}
             </p>
           </article>
-          <article className="card">
+          <article className="prose-block">
             <h3>{t('about.sensors.title')}</h3>
             <p>{t('about.sensors.body', { count: model.sensors.length, dropped: facts.droppedSensors.join(', ') })}</p>
           </article>
-          <article className="card">
+          <article className="prose-block">
             <h3>{t('about.model.title')}</h3>
             <p>{t('about.model.body', common)}</p>
           </article>
-          <article className="card">
+          <article className="prose-block">
             <h3>{t('about.eval.title')}</h3>
             <p>{t('about.eval.body', common)}</p>
           </article>
-          <article className="card card-wide">
+          <article className="prose-block prose-wide">
             <h3>{t('about.plan.title')}</h3>
             <ul>
               <li>
@@ -64,7 +64,7 @@ export function About() {
             <p className="assumption">{t('about.plan.assumption')}</p>
             <p className="transparency">{t('about.plan.revisited')}</p>
           </article>
-          <article className="card card-wide">
+          <article className="prose-block prose-wide">
             <h3>{t('about.limits.title')}</h3>
             <ul>
               <li>{t('about.limits.1')}</li>

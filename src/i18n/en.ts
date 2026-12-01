@@ -3,20 +3,31 @@
 
 export const en = {
   'meta.title': 'Engine Failure Lab',
+  'meta.notFoundTitle': 'Page not found | Engine Failure Lab',
+  'meta.description':
+    'Engine Failure Lab: a simple baseline model estimates the remaining life of simulated jet engines (NASA C-MAPSS FD001) and an AI agent plans the technical inspection.',
 
   'header.tagline': 'Jet engine remaining life & inspection planning',
   'header.langGroup': 'Language',
   'header.langEn': 'English',
   'header.langKa': 'Georgian',
   'nav.skip': 'Skip to main content',
+  'theme.light': 'Light',
+  'theme.dark': 'Dark',
+  'theme.switchToLight': 'Switch to the light theme',
+  'theme.switchToDark': 'Switch to the dark theme',
 
   'intro.title': 'Plan an inspection before the engine fails',
   'intro.lead':
     'Pick a simulated jet engine. A simple baseline model estimates how many operating cycles it has left, and an AI agent plans a technical inspection and answers your questions using the model’s results.',
   'intro.measure': 'What we measure: the model’s error on {n} test engines it never saw during training.',
+  'hero.eyebrow': 'NASA C-MAPSS FD001 · interactive demo',
+  'hero.sourceLabel': 'Data source',
+  'hero.sourceValue':
+    'NASA C-MAPSS FD001: {total} simulated turbofan engines. {train} run until failure, {test} are held out for testing.',
   'notice.title': 'Simulated data, baseline model',
   'notice.body':
-    'All engines here come from NASA’s C-MAPSS simulation, not from real aircraft. The model is a simple linear baseline and the inspection rules are assumptions. This is not a certified maintenance tool.',
+    'All engines here are simulated by NASA’s C-MAPSS software. The model is a simple linear baseline and the inspection rules are assumptions. This is not a certified maintenance tool.',
 
   'common.yes': 'Yes',
   'common.no': 'No',
@@ -24,6 +35,14 @@ export const en = {
   'common.chosen': 'chosen',
 
   'engine.sectionTitle': 'Engine results',
+  'engine.lead': 'Pick one of the {max} test engines. Everything in this panel updates for that engine.',
+  'panel.source': 'Data: NASA C-MAPSS FD001 test set (simulated)',
+  'panel.sourceLink': 'Source',
+  'panel.flowLabel': 'How it works',
+  'panel.flow1': '14 sensor readings per cycle',
+  'panel.flow2': 'baseline model',
+  'panel.flow3': 'inspection plan with a {margin}-cycle safety margin',
+  'decision.title': 'Inspection decision',
   'picker.label': 'Test engine number (1–{max})',
   'picker.submit': 'Show',
   'picker.prev': 'Previous engine',
@@ -91,7 +110,7 @@ export const en = {
 
   'chat.title': 'Ask the inspection agent',
   'chat.lead':
-    'The agent uses five tools (engine summary, sensor trend, RUL estimate, inspection plan, model error) and answers only from their output.',
+    'The agent uses five tools (engine summary, sensor trend, remaining-life estimate, inspection plan, model error) and answers only from their output.',
   'chat.context': 'Selected engine: {id}',
   'chat.privacy':
     'Your messages are sent to Google’s Gemini API (free tier). Google may use free-tier content to improve its products, so do not enter personal information.',
@@ -124,7 +143,7 @@ export const en = {
   'chat.error.network': 'Could not reach the server. Check your connection and try again.',
   'tool.get_engine_summary': 'engine summary',
   'tool.get_sensor_trend': 'sensor trend',
-  'tool.estimate_rul': 'RUL estimate',
+  'tool.estimate_rul': 'remaining-life estimate',
   'tool.plan_inspection': 'inspection plan',
   'tool.get_model_error': 'model error',
 
@@ -192,17 +211,17 @@ export const en = {
     'Urgent if the safe remaining life is ≤ {urgent} cycles, soon if ≤ {soon} cycles, otherwise routine.',
   'about.plan.cycle': 'Suggested inspection cycle = last observed cycle + safe remaining life.',
   'about.plan.assumption':
-    'These thresholds are simple assumptions for this demo, not aviation or maintenance standards. How extra inspections are weighed against missed failures is also an assumption; it was not measured.',
+    'These thresholds are simple assumptions chosen for this demo. No aviation or maintenance standard defines them. How extra inspections are weighed against missed failures is also an assumption; it was not measured.',
   'about.plan.revisited':
     'Transparency note: a first version used the test RMSE as the margin, and that first test run showed inspections often planned too late. The margin was then revisited, and the final value was selected on validation data only before the test set was evaluated again.',
   'about.limits.title': 'Limitations',
   'about.limits.1': 'Simulated engines only: no real aircraft, airlines or maintenance records.',
-  'about.limits.2': 'Time is measured in operating cycles, not hours or calendar days.',
+  'about.limits.2': 'Time is measured in operating cycles only. The data contains no hours or calendar dates.',
   'about.limits.3': 'Only one operating condition and one fault type (FD001).',
-  'about.limits.4': '“Failure” means the simulated health index reached zero, not a physical event.',
+  'about.limits.4': '“Failure” means the simulated health index reached zero. It is a modelling threshold; no physical breakdown is recorded.',
   'about.limits.5': 'A linear model is only a baseline; it cannot capture non-linear wear patterns.',
 
-  'date.format': '{month} {day}, {year}',
+  'date.format': '{day} {month} {year}',
   'date.months': 'January|February|March|April|May|June|July|August|September|October|November|December',
   'number.thousandsSep': ',',
 
@@ -213,6 +232,145 @@ export const en = {
   'footer.citation': 'Data set citation',
   'footer.notAffiliated':
     'This project uses publicly available NASA data. It is not affiliated with or endorsed by NASA.',
+  'footer.repository': 'NASA Prognostics Center of Excellence (PCoE) Data Set Repository',
+
+  'footer.linksLabel': 'Site links',
+  'footer.survey': 'Survey',
+  'footer.privacy': 'Privacy Policy',
+  'footer.terms': 'Terms of Service',
+
+  'common.retry': 'Try again',
+  'auth.checking': 'Checking your sign-in…',
+  'auth.checkFailed': 'Could not check your sign-in. Check your connection and try again.',
+  'auth.signIn': 'Sign in',
+  'auth.signOut': 'Sign out',
+  'auth.signedInAs': 'Signed in as {name}',
+  'chat.error.unauthenticated': 'Your session has ended. Please sign in again.',
+
+  'signin.title': 'Sign in to use Engine Failure Lab',
+  'signin.body':
+    'The demo is available after you sign in with a Google account. Google sends us your name, email address and account ID. We keep them only in a sign-in cookie in your browser, not in a database. Your email address is saved only if you choose to attach it to a survey answer.',
+  'signin.legal': 'By signing in you agree to the Terms of Service and the Privacy Policy:',
+  'signin.notConfigured': 'Sign-in is not set up on the server yet. The site owner needs to finish the setup.',
+  'signin.signingIn': 'Signing in…',
+  'signin.error.invalid_token': 'Google sign-in could not be verified. Please try again.',
+  'signin.error.unavailable': 'Sign-in is not responding right now. Please try again in a moment.',
+  'signin.error.gsi':
+    'The Google sign-in button could not be loaded. Check your connection, or allow accounts.google.com if you use a content blocker.',
+  'signin.error.network': 'Could not reach the server. Check your connection and try again.',
+
+  'legal.updated': 'Last updated: {date}',
+  'legal.back': 'Back to the home page',
+  'privacy.title': 'Privacy Policy',
+  'privacy.intro':
+    'This policy explains which personal data Engine Failure Lab handles and why. Engine Failure Lab is a university course project (BTU, “Vibe Coding and AI Agent Engineering”) run by its author, GitHub user mdinaradzenata4-cell. Contact: {email}.',
+  'privacy.s1.title': 'Signing in with Google',
+  'privacy.s1.body':
+    'You need to sign in with a Google account to use the site. Google sends us your name, email address and Google account ID. We keep them only in a signed cookie in your browser for up to 7 days, so that you stay signed in. We do not keep a list of users and we do not store sign-ins in a database. Your Google account is covered by Google’s own privacy policy.',
+  'privacy.s2.title': 'Survey and feedback answers',
+  'privacy.s2.body':
+    'If you answer the survey or the “Was this result useful?” box, your answers are saved, together with the time, in a Google Sheet that only the author can open. Survey answers are saved only with your consent, and your email address is added only if you tick the box for it. Names are never saved. The site shows only counts of the multiple-choice answers; it never shows names, email addresses or written answers.',
+  'privacy.s3.title': 'Questions to the AI agent',
+  'privacy.s3.body':
+    'Questions you type in the chat are sent to Google’s Gemini API to produce an answer. We do not store them. Under the terms of Gemini’s free tier, Google may use this content to improve its products, so please do not type personal information.',
+  'privacy.s4.title': 'Hosting and fonts',
+  'privacy.s4.body':
+    'The site is hosted on Vercel. Like any web host, Vercel processes technical data such as your IP address to deliver the pages and may keep short-term technical logs. Fonts are loaded from Google Fonts, so your browser also contacts Google’s servers.',
+  'privacy.s5.title': 'Cookies and browser storage',
+  'privacy.s5.body':
+    'We use one cookie, efl_session, which is needed to keep you signed in. Google’s sign-in button may set its own cookies on Google’s domain. Your language and theme choices are saved in your browser’s local storage and do not leave your device. There are no advertising or analytics cookies.',
+  'privacy.s6.title': 'How long data is kept',
+  'privacy.s6.body':
+    'The sign-in cookie expires after 7 days or when you sign out. Survey and feedback answers are kept while this course project is online and are deleted when it is taken down, or earlier if you ask.',
+  'privacy.s7.title': 'Your rights',
+  'privacy.s7.body':
+    'You can ask to see or delete your survey or feedback answers by writing to {email}. If you attached your email address to a survey answer, mention that address; otherwise tell us roughly when you answered.',
+  'privacy.s8.title': 'Changes',
+  'privacy.s8.body': 'If this policy changes, the date at the top of this page changes too.',
+  'terms.title': 'Terms of Service',
+  'terms.intro':
+    'These terms apply when you sign in to and use Engine Failure Lab, a university course project run by GitHub user mdinaradzenata4-cell. Contact: {email}.',
+  'terms.s1.title': 'What the site is',
+  'terms.s1.body':
+    'A demo for a university course. The engines are simulated (NASA C-MAPSS, subset FD001), the model is a simple baseline and the inspection rules are assumptions. It is not a certified maintenance tool. Do not use it to make real maintenance or safety decisions.',
+  'terms.s2.title': 'No guarantee',
+  'terms.s2.body':
+    'The site and the AI agent’s answers are provided as they are, without any warranty. Answers can be wrong. The site can be unavailable at times, for example when the free AI quota runs out.',
+  'terms.s3.title': 'Acceptable use',
+  'terms.s3.body':
+    'Do not try to break, overload or misuse the site or the AI agent. Do not type personal or confidential information in the chat or in written survey answers.',
+  'terms.s4.title': 'Your account',
+  'terms.s4.body':
+    'You sign in with your own Google account and can sign out at any time. Your personal data is handled as described in the Privacy Policy.',
+  'terms.s5.title': 'Data and sources',
+  'terms.s5.body':
+    'The engine data comes from NASA and is cited as NASA asks. This project is not affiliated with or endorsed by NASA.',
+  'terms.s6.title': 'Changes and contact',
+  'terms.s6.body': 'These terms can change; the date at the top of this page then changes too. Questions: {email}.',
+
+  'survey.title': 'Survey: planning inspections before failures',
+  'survey.intro':
+    'These questions come from our course guide. Your answers help decide what this tool should do. It takes about 3 minutes. Questions marked with * are required.',
+  'survey.q.role': 'Which best describes you?',
+  'survey.role.aviation_maintenance': 'I work in aviation maintenance',
+  'survey.role.other_maintenance': 'I work in maintenance in another industry',
+  'survey.role.engineering_student': 'I study engineering or a related field',
+  'survey.role.other': 'Other',
+  'survey.q.last_time': 'When did you last have to plan an inspection or maintenance before something failed?',
+  'survey.last_time.last_month': 'In the last month',
+  'survey.last_time.last_year': 'In the last year',
+  'survey.last_time.over_a_year': 'More than a year ago',
+  'survey.last_time.never': 'Never',
+  'survey.q.how_now': 'How do you handle it now, and what is the hardest part?',
+  'survey.q.frequency': 'How often do you face this?',
+  'survey.frequency.weekly': 'Every week',
+  'survey.frequency.monthly': 'Every month',
+  'survey.frequency.few_times_year': 'A few times a year',
+  'survey.frequency.rarely': 'Rarely or never',
+  'survey.q.tried': 'Which existing tools or methods have you tried, and what did you not like?',
+  'survey.q.most_helpful': 'What result would help you most?',
+  'survey.most_helpful.remaining_life': 'An estimate of the remaining life',
+  'survey.most_helpful.inspection_cycle': 'A suggested inspection date or cycle',
+  'survey.most_helpful.plain_explanation': 'A plain-language explanation of the risk',
+  'survey.most_helpful.other': 'Something else',
+  'survey.q.most_helpful_other': 'If something else, what?',
+  'survey.consent': 'I agree that my answers are saved in this project’s Google Sheet, as described in the Privacy Policy.',
+  'survey.includeEmail': 'Also save my email address ({email}) with my answers, so that I can ask for them to be deleted later.',
+  'survey.submit': 'Send answers',
+  'survey.sending': 'Sending…',
+  'survey.success': 'Thank you. Your answers were saved.',
+  'survey.back': 'Back to the demo',
+  'survey.required': 'Please answer the questions marked with * and tick the consent box.',
+
+  'feedback.title': 'Was this result useful?',
+  'feedback.yes': 'Yes',
+  'feedback.no': 'No',
+  'feedback.commentLabel': 'What would make it more useful? (optional)',
+  'feedback.send': 'Send feedback',
+  'feedback.sending': 'Sending…',
+  'feedback.thanks': 'Thank you. Your feedback for engine {id} was saved.',
+  'feedback.note': 'Saved without your name or email: the engine number, your answer and your comment.',
+  'feedback.chooseFirst': 'Choose Yes or No first.',
+  'store.error.not_configured': 'Saving answers is not set up on the server yet.',
+  'store.error.unavailable': 'Your answer could not be saved right now. Please try again in a moment.',
+  'store.error.invalid_request': 'Please check your answers and try again.',
+  'store.error.unauthenticated': 'Your session has ended. Please sign in again.',
+  'store.error.network': 'Could not reach the server. Check your connection and try again.',
+
+  'insights.title': 'What survey respondents told us',
+  'insights.lead':
+    'Live counts of the multiple-choice survey answers. Written answers, names and email addresses are never shown here, and test answers are not counted.',
+  'insights.n': 'Answers so far: {n}',
+  'insights.empty': 'No survey answers yet.',
+  'insights.take': 'Take the survey',
+  'insights.updated': 'The counts refresh every 5 minutes.',
+  'insights.loading': 'Loading the survey counts…',
+  'insights.error.not_configured': 'Survey storage is not set up yet.',
+  'insights.error.unavailable': 'The survey counts could not be loaded right now.',
+
+  'notfound.title': 'Page not found',
+  'notfound.body': 'There is no page at this address. The engine demo is on the home page.',
+  'notfound.home': 'Go to the home page',
 };
 
 export type Dict = { [K in keyof typeof en]: string };

@@ -1,10 +1,12 @@
 # Engine Failure Lab
 
+**Live site:** https://engine-failure-lab.vercel.app
+
 A bilingual (English / Georgian) web app about **planning a technical inspection before a jet engine fails**.
-A simple baseline model estimates an engine's **remaining useful life (RUL)** in operating cycles, and an
+A simple baseline model estimates an engine's **remaining life** (remaining useful life, RUL) in operating cycles, and an
 AI agent plans the inspection and answers follow-up questions using the model's results.
 
-> **Simulated data, baseline model.** All engines come from NASA's C-MAPSS simulation, not from real aircraft.
+> **Simulated data, baseline model.** All engines are simulated by NASA's C-MAPSS software.
 > The model is a simple linear baseline and the inspection rules are assumptions.
 > **This is not a certified maintenance tool.**
 
@@ -21,14 +23,15 @@ No Python, no database, no ML library.
 
 | Section | What it shows |
 |---|---|
-| Header | Name, logo and a **KA / EN** language toggle (default English, remembered in `localStorage`) |
-| Intro | The problem, what is measured, and the "simulated data / baseline model" notice |
-| Engine results | Engine picker (test engines 1–100, with validation), estimated RUL, true RUL, error, urgency, suggested inspection cycle, and a check against the true failure cycle |
-| Sensor trend | Hand-made SVG line chart of any of the 14 informative sensors for the selected engine |
+| Header | Name, logo, a **light / dark** theme switch (device setting by default) and a **KA / EN** language toggle (default English); both choices are remembered in `localStorage` |
+| Intro | The problem, what is measured, the data source and the "simulated data / baseline model" notice |
+| Engine results | One app panel: engine picker (test engines 1–100, with validation), estimated remaining life, true remaining life, error, urgency, suggested inspection cycle, and a check against the true failure cycle |
+| Sensor trend | Hand-made SVG line chart of any of the 14 informative sensors for the selected engine (inside the same panel) |
 | Agent chat | Questions to the AI agent, which answers only from tool output, in the selected language |
 | Model accuracy | MAE, RMSE, late-inspection share, urgency split, estimate-vs-true scatter chart, table of all engines, validation details |
 | About the data & model | Data, sensors, model, evaluation, inspection rules (labelled as assumptions), limitations |
 | Footer | Data source with NASA's official data set citation, paper citation, download date, "not affiliated with NASA" note |
+| 404 page | Shown for unknown addresses, in both languages and themes, with a link back to the home page |
 
 ---
 
@@ -38,6 +41,9 @@ No Python, no database, no ML library.
 - Repository page: https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/
 - Direct download (from that page): https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip
 - **Data set citation (as given on the repository page):** A. Saxena and K. Goebel (2008). "Turbofan Engine Degradation Simulation Data Set", NASA Prognostics Data Repository, NASA Ames Research Center, Moffett Field, CA.
+- **License:** none specified. NASA's catalog entry for this data set ("CMAPSS Jet Engine Simulated Data",
+  https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data) lists *"License not specified"* and access level *public*.
+  This project uses the files unchanged, for a non-commercial course project, and cites them as NASA asks.
 - **Downloaded on:** 28 November 2026.
 
 **Paper:** A. Saxena, K. Goebel, D. Simon and N. Eklund, "Damage Propagation Modeling for Aircraft Engine Run-to-Failure Simulation",
@@ -190,7 +196,6 @@ The price of the larger margin is that many more engines are flagged as urgent o
 
 ```
 data/raw/                 NASA FD001 files (unchanged)
-docs/                     local reference PDFs (git-ignored, not redistributed)
 scripts/preprocess.ts     one-off: raw data -> fit model -> evaluate -> JSON
 shared/                   code used by the page, the API and the script
   model.ts                prediction (standardize, linear weights, 5-cycle average)
@@ -205,7 +210,9 @@ api/_lib/data.ts          reads shared/data on the server
 src/                      React app
   i18n/en.ts, i18n/ka.ts  the two dictionaries (identical keys, checked by TypeScript)
   components/, charts/    page sections and hand-made SVG charts
-vite.config.ts            also serves /api/chat during `npm run dev`
+404.html, src/notfound.tsx  the page Vercel shows for unknown addresses
+public/                   favicon and the link-preview image (a real screenshot of the site)
+vite.config.ts            builds both pages; also serves /api/chat during `npm run dev`
 vercel.json               includes shared/data/** in the serverless function
 ```
 
@@ -301,7 +308,11 @@ Fill in this checklist on the deployed site (and locally). The "Expected" column
 - **Languages:** all static text comes from `src/i18n/en.ts` and `src/i18n/ka.ts`. The Georgian file is typed with the
   English keys, so a missing or extra key fails the build. No translation library. Numbers and dates are formatted from
   the dictionaries, because browsers do not reliably ship Georgian locale data.
-- **Fonts:** Noto Sans and Noto Sans Georgian from Google Fonts (visitors' browsers load them from Google).
+- **Fonts:** Noto Serif / Noto Serif Georgian for headings and Noto Sans / Noto Sans Georgian for text, from Google
+  Fonts (visitors' browsers load them from Google). All four cover Georgian.
+- **Themes:** light (warm paper background) and dark (navy). The colours are tokens in `src/styles.css`; the chart
+  colours were checked with a colour-blindness and contrast validator against both backgrounds. An inline script in
+  `index.html` applies the saved theme before the first paint, so the page does not flash.
 - **Accessibility:** keyboard-usable controls, visible focus, skip link, urgency never shown by colour alone
   (icon + text), table views for charts, `prefers-reduced-motion` respected.
 

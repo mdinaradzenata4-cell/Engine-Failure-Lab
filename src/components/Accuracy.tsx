@@ -22,30 +22,30 @@ export function Accuracy({ engineId, onSelect }: { engineId: number; onSelect: (
   }
 
   return (
-    <section className="section section-alt" id="accuracy" aria-labelledby="accuracy-title">
+    <section className="section" id="accuracy" aria-labelledby="accuracy-title">
       <div className="container">
-        <h2 id="accuracy-title">{t('accuracy.title')}</h2>
-        <p className="section-lead">{t('accuracy.lead', { n: test.n })}</p>
-
-        <div className="tiles tiles-3">
-          <div className="tile">
-            <div className="tile-label">{t('accuracy.mae')}</div>
-            <div className="tile-value tile-value-lg">{t('common.cycles', { n: num(test.mae, 1) })}</div>
-            <div className="tile-note">{t('accuracy.maeNote')}</div>
-          </div>
-          <div className="tile">
-            <div className="tile-label">{t('accuracy.rmse')}</div>
-            <div className="tile-value tile-value-lg">{t('common.cycles', { n: num(test.rmse, 1) })}</div>
-            <div className="tile-note">{t('accuracy.rmseNote')}</div>
-          </div>
-          <div className="tile">
-            <div className="tile-label">{t('accuracy.late')}</div>
-            <div className="tile-value tile-value-lg">
-              {t('accuracy.lateValue', { late: testPlan.lateCount, n: testPlan.n })}
-            </div>
-            <div className="tile-note">{t('accuracy.lateNote', { margin: num(margin.value, 1) })}</div>
-          </div>
+        <div className="section-head">
+          <h2 id="accuracy-title">{t('accuracy.title')}</h2>
+          <p className="section-lead">{t('accuracy.lead', { n: test.n })}</p>
         </div>
+
+        <dl className="stat-strip stat-strip-3">
+          <div className="stat">
+            <dt>{t('accuracy.mae')}</dt>
+            <dd className="stat-value">{t('common.cycles', { n: num(test.mae, 1) })}</dd>
+            <dd className="stat-note">{t('accuracy.maeNote')}</dd>
+          </div>
+          <div className="stat">
+            <dt>{t('accuracy.rmse')}</dt>
+            <dd className="stat-value">{t('common.cycles', { n: num(test.rmse, 1) })}</dd>
+            <dd className="stat-note">{t('accuracy.rmseNote')}</dd>
+          </div>
+          <div className="stat">
+            <dt>{t('accuracy.late')}</dt>
+            <dd className="stat-value">{t('accuracy.lateValue', { late: testPlan.lateCount, n: testPlan.n })}</dd>
+            <dd className="stat-note">{t('accuracy.lateNote', { margin: num(margin.value, 1) })}</dd>
+          </div>
+        </dl>
 
         <div className="split">
           <span className="split-label">{t('accuracy.split', { n: testPlan.n })}:</span>
@@ -56,7 +56,7 @@ export function Accuracy({ engineId, onSelect }: { engineId: number; onSelect: (
           ))}
         </div>
 
-        <div className="card chart-card">
+        <div className="panel chart-panel">
           <h3>{t('accuracy.chartTitle')}</h3>
           <p className="chart-hint">{t('accuracy.chartNote')}</p>
           <ScatterChart
@@ -114,7 +114,7 @@ export function Accuracy({ engineId, onSelect }: { engineId: number; onSelect: (
           </details>
         </div>
 
-        <details className="card extra">
+        <details className="disclosure">
           <summary>{t('accuracy.validationTitle')}</summary>
           <p className="chart-hint">
             {t('accuracy.validationNote', { cases: margin.validationCases, cap: model.cap, window: model.window })}

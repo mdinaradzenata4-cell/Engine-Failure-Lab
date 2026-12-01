@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { useLang } from '../i18n/LanguageProvider.tsx';
 import type { DictKey } from '../i18n/en.ts';
+import { goToSignIn } from '../auth.tsx';
 
 interface Message {
   role: 'user' | 'assistant';
@@ -8,7 +9,7 @@ interface Message {
   tools?: string[];
 }
 
-const ERROR_CODES = ['rate_limit', 'unavailable', 'missing_key', 'auth', 'config', 'no_answer', 'invalid_request', 'network'] as const;
+const ERROR_CODES = ['rate_limit', 'unavailable', 'missing_key', 'auth', 'config', 'no_answer', 'invalid_request', 'network', 'unauthenticated'] as const;
 type ErrorCode = (typeof ERROR_CODES)[number];
 const SUGGESTIONS: DictKey[] = ['chat.suggest.1', 'chat.suggest.2', 'chat.suggest.3', 'chat.suggest.4'];
 const MAX_HISTORY = 12; // must match the server's limit
@@ -89,11 +90,13 @@ export function Chat({ engineId }: { engineId: number }) {
   return (
     <section className="section" id="chat" aria-labelledby="chat-title">
       <div className="container">
-        <h2 id="chat-title">{t('chat.title')}</h2>
-        <p className="section-lead">{t('chat.lead')}</p>
-        <div className="card chat-card">
-          <div className="chat-meta">
-            <span className="chat-context">{t('chat.context', { id: engineId })}</span>
+        <div className="section-head">
+          <h2 id="chat-title">{t('chat.title')}</h2>
+          <p className="section-lead">{t('chat.lead')}</p>
+        </div>
+        <div className="panel chat">
+          <div className="panel-bar">
+            <span>{t('chat.context', { id: engineId })}</span>
             {messages.length > 0 && (
               <button
                 type="button"
@@ -128,10 +131,17 @@ export function Chat({ engineId }: { engineId: number }) {
             {error && (
               <div className="chat-error" role="alert">
                 <span>{t(`chat.error.${error}`)}</span>
-                {error !== 'missing_key' && error !== 'auth' && (
-                  <button type="button" className="btn btn-secondary" onClick={() => run(messages)} disabled={pending}>
-                    {t('chat.retry')}
+                {error === 'unauthenticated' ? (
+                  <button type="button" className="btn" onClick={goToSignIn}>
+                    {t('auth.signIn')}
                   </button>
+                ) : (
+                  error !== 'missing_key' &&
+                  error !== 'auth' && (
+                    <button type="button" className="btn" onClick={() => run(messages)} disabled={pending}>
+                      {t('chat.retry')}
+                    </button>
+                  )
                 )}
               </div>
             )}
@@ -163,11 +173,13 @@ export function Chat({ engineId }: { engineId: number }) {
               {t('chat.send')}
             </button>
           </form>
-          <p id={hintId} className="field-hint">
-            {t('chat.enterHint')}
-          </p>
-          <p className="chat-note">{t('chat.privacy')}</p>
-          <p className="chat-note">{t('chat.disclaimer')}</p>
+          <div className="chat-foot">
+            <p id={hintId} className="field-hint">
+              {t('chat.enterHint')}
+            </p>
+            <p className="chat-note">{t('chat.privacy')}</p>
+            <p className="chat-note">{t('chat.disclaimer')}</p>
+          </div>
         </div>
       </div>
     </section>

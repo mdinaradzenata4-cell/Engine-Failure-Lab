@@ -5,6 +5,7 @@ import { Intro } from './components/Intro.tsx';
 import { EngineSection } from './components/EngineSection.tsx';
 import { Accuracy } from './components/Accuracy.tsx';
 import { Chat } from './components/Chat.tsx';
+import { SurveyResults } from './components/SurveyResults.tsx';
 import { About } from './components/About.tsx';
 import { Footer } from './components/Footer.tsx';
 
@@ -22,6 +23,7 @@ export function App() {
         <EngineSection engineId={engineId} onChange={setEngineId} />
         <Chat engineId={engineId} />
         <Accuracy engineId={engineId} onSelect={setEngineId} />
+        <SurveyResults />
         <About />
       </main>
       <Footer />

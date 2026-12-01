@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page not found | Engine Failure Lab</title>
+    <meta name="description" content="Engine Failure Lab: a simple baseline model estimates the remaining life of simulated jet engines (NASA C-MAPSS FD001) and an AI agent plans the technical inspection." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a101b" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        var theme;
+        try { theme = localStorage.getItem('efl.theme'); } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+        try { if (localStorage.getItem('efl.lang') === 'ka') document.documentElement.lang = 'ka'; } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700&family=Noto+Sans:wght@400;600;700&family=Noto+Serif+Georgian:wght@500;600&family=Noto+Serif:wght@500;600&display=swap"
+    />
+  </head>
+  <body>
+    <div id="root">
+      <div class="boot">
+        <p><strong>Page not found</strong></p>
+        <p>There is no page at this address. <a href="/">Go to the home page</a>.</p>
+        <p lang="ka">ამ მისამართზე გვერდი არ არის. <a href="/">მთავარ გვერდზე გადასვლა</a>.</p>
+      </div>
+    </div>
+    <script type="module" src="/src/notfound.tsx"></script>
+  </body>
+</html>

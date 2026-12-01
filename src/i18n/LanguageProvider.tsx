@@ -30,7 +30,7 @@ function readStoredLang(): Lang {
   }
 }
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
+export function LanguageProvider({ children, titleKey = 'meta.title' }: { children: ReactNode; titleKey?: DictKey }) {
   const [lang, setLangState] = useState<Lang>(readStoredLang);
 
   const setLang = useCallback((next: Lang) => {
@@ -44,8 +44,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = DICTS[lang]['meta.title'];
-  }, [lang]);
+    document.title = DICTS[lang][titleKey];
+    document.querySelector('meta[name="description"]')?.setAttribute('content', DICTS[lang]['meta.description']);
+  }, [lang, titleKey]);
 
   // Numbers and dates are formatted by hand from the dictionaries, because
   // browsers' Intl data for Georgian is not reliably available.
